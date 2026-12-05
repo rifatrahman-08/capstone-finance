@@ -204,3 +204,36 @@ plt.savefig("charts/profit_by_credit_score.png")
 plt.show()
 
 # Finding: Loans given to borrowers with higher credit scores were more profitable, while borrowers with scores below 600 caused the largest average loss.
+
+# ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
+# Question: Are loans with higher interest rates actually more profitable for the bank?
+
+# Group loans by interest rate range
+df["interest_rate_group"] = pd.cut(
+    df["interest_rate"],
+    bins=[0, 8, 10, 12, 14, 20],
+    labels=["Below 8%", "8-10%", "10-12%", "12-14%", "Above 14%"]
+)
+
+# Calculate average profit for each interest rate group
+interest_profit = (
+    df.groupby("interest_rate_group", observed=False)["profit"]
+    .mean()
+)
+
+print("\nBusiness Question 3:")
+print("Are loans with higher interest rates actually more profitable for the bank?")
+print(interest_profit)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+sns.barplot(x=interest_profit.index, y=interest_profit.values)
+
+plt.title("Average Bank Profit by Interest Rate")
+plt.xlabel("Interest Rate Group")
+plt.ylabel("Average Profit ($)")
+plt.tight_layout()
+plt.savefig("charts/profit_by_interest_rate.png")
+plt.show()
+
+# Finding: Higher interest rates lead to lower bank profits, with loans above 10% causing major losses because borrowers are more likely to default.
