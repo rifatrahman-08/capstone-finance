@@ -104,3 +104,26 @@ print(df["region"].value_counts())
 print("\nData types after cleaning:")
 print(df.dtypes)
 
+# ── 3. DERIVED COLUMNS ─────────────────────────────────────────
+
+# Get the month from each application date
+# Reason: this allows us to study loan applications by month
+df["month"] = df["application_date"].dt.month
+
+# Get the quarter from each application date
+# Reason: this allows us to compare loan activity across quarters
+df["quarter"] = df["application_date"].dt.quarter
+
+# Group credit scores into ranges
+# Reason: this makes it easier to compare default rates by credit score
+df["credit_score_band"] = pd.cut(
+    df["credit_score"],
+    bins=[299, 599, 649, 699, 749, 850],
+    labels=["Below 600", "600-649", "650-699", "700-749", "750-850"]
+)
+
+print("\nDerived columns:")
+print(df[["month", "quarter", "credit_score_band"]].head())
+
+print("\nCredit score groups:")
+print(df["credit_score_band"].value_counts().sort_index())
