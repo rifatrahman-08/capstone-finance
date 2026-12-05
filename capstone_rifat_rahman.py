@@ -9,11 +9,12 @@
 # 3. Are loans with higher interest rates actually more profitable for the bank?
 
 # Ai Disclosure Statement
-# xxxxxxxxxxxxxxxx
+# 
 
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import matplotlib.ticker as ticker
 
 # ── 1. LOAD ───────────────────────────────────────────────────
 DATA_FILE = "data/capstone_finance.csv"
@@ -171,18 +172,21 @@ print("Which industries provide the strongest financial returns for the bank?")
 print(industry_profit)
 
 # Create a bar chart
-plt.figure(figsize=(10, 6))
+plt.figure(num=1, figsize=(10, 6))
 sns.barplot(x=industry_profit.index, y=industry_profit.values)
 
 plt.title("Total Bank Profit by Industry")
 plt.xlabel("Industry")
 plt.ylabel("Total Profit ($)")
+plt.gca().yaxis.set_major_formatter(
+    ticker.FuncFormatter(lambda x, _: f'${x/1_000_000:.1f}M')
+)
 plt.xticks(rotation=30)
 plt.tight_layout()
 plt.savefig("charts/profit_by_industry.png")
 plt.show()
 
-# Finding: Technology generated the highest total profit, while Restaurants had the largest total loss for the bank.
+# Finding: Technology generated the highest total profit at $1,965,365.72, while Restaurants caused the largest loss of $4,605,903.11.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # Question: How does a borrower's credit score affect the amount of money the bank earns or loses?
@@ -199,17 +203,20 @@ print("How does a borrower's credit score affect the amount of money the bank ea
 print(credit_profit)
 
 # Create a bar chart
-plt.figure(figsize=(10, 6))
+plt.figure(num=2, figsize=(10, 6))
 sns.barplot(x=credit_profit.index, y=credit_profit.values)
 
 plt.title("Average Bank Profit by Credit Score")
 plt.xlabel("Credit Score Group")
 plt.ylabel("Average Profit ($)")
+plt.gca().yaxis.set_major_formatter(
+    ticker.FuncFormatter(lambda x, _: f'${x/1_000:.1f}K')
+)
 plt.tight_layout()
 plt.savefig("charts/profit_by_credit_score.png")
 plt.show()
 
-# Finding: Loans given to borrowers with higher credit scores were more profitable, while borrowers with scores below 600 caused the largest average loss.
+# Finding: Borrowers with credit scores of 750-850 generated an average profit of $1,861.09 per loan, while borrowers below 600 caused an average loss of $5,546.27 per loan.
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # Question: Are loans with higher interest rates actually more profitable for the bank?
@@ -232,17 +239,20 @@ print("Are loans with higher interest rates actually more profitable for the ban
 print(interest_profit)
 
 # Create a bar chart
-plt.figure(figsize=(10, 6))
+plt.figure(num=3, figsize=(10, 6))
 sns.barplot(x=interest_profit.index, y=interest_profit.values)
 
 plt.title("Average Bank Profit by Interest Rate")
 plt.xlabel("Interest Rate Group")
 plt.ylabel("Average Profit ($)")
+plt.gca().yaxis.set_major_formatter(
+    ticker.FuncFormatter(lambda x, _: f'${x/1_000:.1f}K')
+)
 plt.tight_layout()
 plt.savefig("charts/profit_by_interest_rate.png")
 plt.show()
 
-# Finding: Higher interest rates lead to lower bank profits, with loans above 10% causing major losses because borrowers are more likely to default.
+# Finding: Loans below 8% interest generated an average profit of $2,178.57 per loan, while loans above 14% caused an average loss of $7,175.90 per loan.
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 
