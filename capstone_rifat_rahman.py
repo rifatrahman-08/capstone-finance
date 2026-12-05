@@ -183,7 +183,7 @@ plt.gca().yaxis.set_major_formatter(
 )
 plt.xticks(rotation=30)
 plt.tight_layout()
-plt.savefig("charts/profit_by_industry.png")
+plt.savefig("charts/profit_by_industry.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # Finding: Technology generated the highest total profit at $1,965,365.72, while Restaurants caused the largest loss of $4,605,903.11.
@@ -213,7 +213,7 @@ plt.gca().yaxis.set_major_formatter(
     ticker.FuncFormatter(lambda x, _: f'${x/1_000:.1f}K')
 )
 plt.tight_layout()
-plt.savefig("charts/profit_by_credit_score.png")
+plt.savefig("charts/profit_by_credit_score.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # Finding: Borrowers with credit scores of 750-850 generated an average profit of $1,861.09 per loan, while borrowers below 600 caused an average loss of $5,546.27 per loan.
@@ -249,7 +249,7 @@ plt.gca().yaxis.set_major_formatter(
     ticker.FuncFormatter(lambda x, _: f'${x/1_000:.1f}K')
 )
 plt.tight_layout()
-plt.savefig("charts/profit_by_interest_rate.png")
+plt.savefig("charts/profit_by_interest_rate.png", dpi=150, bbox_inches="tight")
 plt.show()
 
 # Finding: Loans below 8% interest generated an average profit of $2,178.57 per loan, while loans above 14% caused an average loss of $7,175.90 per loan.
