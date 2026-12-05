@@ -23,3 +23,4 @@ print("Raw shape:", df.shape)
 print(df.head())
 df.info()
 print(df.isnull().sum())
+
