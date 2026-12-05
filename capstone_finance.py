@@ -177,3 +177,30 @@ plt.savefig("charts/profit_by_industry.png")
 plt.show()
 
 # Finding: Technology generated the highest total profit, while Restaurants had the largest total loss for the bank.
+
+# ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
+# Question: How does a borrower's credit score affect the amount of money the bank earns or loses?
+
+# Calculate average profit for each credit score group
+credit_profit = (
+    df.dropna(subset=["credit_score_band"])
+    .groupby("credit_score_band", observed=False)["profit"]
+    .mean()
+)
+
+print("\nBusiness Question 2:")
+print("How does a borrower's credit score affect the amount of money the bank earns or loses?")
+print(credit_profit)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+sns.barplot(x=credit_profit.index, y=credit_profit.values)
+
+plt.title("Average Bank Profit by Credit Score")
+plt.xlabel("Credit Score Group")
+plt.ylabel("Average Profit ($)")
+plt.tight_layout()
+plt.savefig("charts/profit_by_credit_score.png")
+plt.show()
+
+# Finding: Loans given to borrowers with higher credit scores were more profitable, while borrowers with scores below 600 caused the largest average loss.
