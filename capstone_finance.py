@@ -31,6 +31,12 @@ print(df.isnull().sum())
 # Reason: lowercase names with underscores are easier to use in Python
 df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
 
+# Check for duplicate loan IDs
+print("Duplicate Loan IDs:", df["loan_id"].duplicated().sum())
+
+# Display duplicate loans if any exist
+print(df[df["loan_id"].duplicated(keep=False)].sort_values("loan_id"))
+
 # Remove duplicate loans
 # Reason: each loan should only appear once in the dataset
 df = df.drop_duplicates(subset=["loan_id"])
@@ -237,3 +243,9 @@ plt.savefig("charts/profit_by_interest_rate.png")
 plt.show()
 
 # Finding: Higher interest rates lead to lower bank profits, with loans above 10% causing major losses because borrowers are more likely to default.
+
+# ── 8. SAVE CLEAN DATA ────────────────────────────────────────
+
+df.to_csv("data/clean_data.csv", index=False)
+
+print("\nCleaned data saved successfully!")
