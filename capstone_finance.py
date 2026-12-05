@@ -4,9 +4,9 @@
 # Date: 12/9/2026
 
 # Business Questions
-# 1.xxxxxxxxxxxxxxxxxxxxx
-# 2. xxxxxxxxxxxxxxxxxx
-# 3. xxxxxxxxxxxxxxxxxxx
+# 1. Which industries provide the strongest financial returns for the bank?
+# 2. How does a borrower's credit score affect the amount of money the bank earns or loses?
+# 3. Are loans with higher interest rates actually more profitable for the bank?
 
 # Ai Disclosure Statement
 # xxxxxxxxxxxxxxxx
@@ -127,3 +127,53 @@ print(df[["month", "quarter", "credit_score_band"]].head())
 
 print("\nCredit score groups:")
 print(df["credit_score_band"].value_counts().sort_index())
+
+# ── 4. DESCRIPTIVE SUMMARY ─────────────────────────────────────
+
+# Show basic statistics for the numerical columns
+# Reason: this helps us understand the overall loan data
+print("\nDescriptive Summary:")
+print(df.describe())
+
+# Show the number of loans in each status
+# Reason: this helps us understand how the loans are performing
+print("\nLoan Status Counts:")
+print(df["loan_status"].value_counts())
+
+# Show the total profit for each region
+# Reason: this helps us compare the bank's profit across regions
+print("\nTotal Profit by Region:")
+print(df.groupby("region")["profit"].sum().sort_values(ascending=False))
+
+# Show missing values after cleaning
+# Reason: this helps us check which columns still have missing information
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
+# Question: Which industries provide the strongest financial returns for the bank?
+
+# Calculate total profit for each industry
+industry_profit = (
+    df.groupby("industry")["profit"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+print("\nBusiness Question 1:")
+print("Which industries provide the strongest financial returns for the bank?")
+print(industry_profit)
+
+# Create a bar chart
+plt.figure(figsize=(10, 6))
+sns.barplot(x=industry_profit.index, y=industry_profit.values)
+
+plt.title("Total Bank Profit by Industry")
+plt.xlabel("Industry")
+plt.ylabel("Total Profit ($)")
+plt.xticks(rotation=30)
+plt.tight_layout()
+plt.savefig("charts/profit_by_industry.png")
+plt.show()
+
+# Finding: Technology generated the highest total profit, while Restaurants had the largest total loss for the bank.
