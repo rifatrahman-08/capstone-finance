@@ -9,7 +9,7 @@
 # 3. Are loans with higher interest rates actually more profitable for the bank?
 
 # Ai Disclosure Statement
-# 
+# I used ChatGPT to help understand concepts neeeded for the capstone project. I also used to help solve bugs in my code, as I wasn't able to determine why my code was providing errors. 
 
 import pandas as pd
 import matplotlib.pyplot as plt
